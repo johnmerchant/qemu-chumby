@@ -22,7 +22,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -871,6 +871,7 @@ Chumby Classic (i.MX21)
+@@ -900,6 +900,7 @@ Chumby Classic (i.MX21)
  M: John Merchant <john@johnmerchant.dev>
  L: qemu-arm@nongnu.org
  S: Maintained
@@ -797,8 +797,8 @@ new file mode 100644
 diff --git a/hw/audio/meson.build b/hw/audio/meson.build
 --- a/hw/audio/meson.build
 +++ b/hw/audio/meson.build
-@@ -15,3 +15,4 @@ system_ss.add(when: 'CONFIG_VT82C686', if_true: files('via-ac97.c'))
- system_ss.add(when: 'CONFIG_WM8750', if_true: files('wm8750.c'))
+@@ -13,3 +13,4 @@ system_ss.add(when: 'CONFIG_SB16', if_true: files('sb16.c'))
+ system_ss.add(when: 'CONFIG_VT82C686', if_true: files('via-ac97.c'))
  system_ss.add(when: ['CONFIG_VIRTIO_SND', 'CONFIG_VIRTIO'], if_true: files('virtio-snd.c'))
  system_ss.add(when: ['CONFIG_VIRTIO_SND', 'CONFIG_VIRTIO', 'CONFIG_VIRTIO_PCI'], if_true: files('virtio-snd-pci.c'))
 +system_ss.add(when: 'CONFIG_FSL_IMX21', if_true: files('imx21_ssi.c', 'imx21_audmux.c'))

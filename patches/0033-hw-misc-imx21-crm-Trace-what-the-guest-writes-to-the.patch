@@ -27,7 +27,7 @@ diff --git a/hw/misc/imx21_crm.c b/hw/misc/imx21_crm.c
 diff --git a/hw/misc/trace-events b/hw/misc/trace-events
 --- a/hw/misc/trace-events
 +++ b/hw/misc/trace-events
-@@ -456,3 +456,6 @@ chumby_io_headphones(bool inserted) "inserted %d"
+@@ -488,3 +488,6 @@ chumby_io_headphones(bool inserted) "inserted %d"
  chumby_io_button(bool pressed) "pressed %d"
  chumby_io_keyboard_plug(const char *port) "port %s"
  chumby_io_keyboard_ready(int configuration, int keys) "configuration %d, typing %d held keys"

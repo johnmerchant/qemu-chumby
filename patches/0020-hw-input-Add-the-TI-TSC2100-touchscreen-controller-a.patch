@@ -55,7 +55,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -878,6 +878,7 @@ F: hw/display/imx21_lcdc.c
+@@ -907,6 +907,7 @@ F: hw/display/imx21_lcdc.c
  F: hw/dma/imx21_dma.c
  F: hw/gpio/imx21_gpio.c
  F: hw/input/imx21_kpp.c
@@ -63,7 +63,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  F: hw/intc/imx21_aitc.c
  F: hw/misc/imx21_*.c
  F: hw/rtc/imx21_rtc.c
-@@ -887,6 +888,7 @@ F: hw/usb/hcd-imx21.c
+@@ -916,6 +917,7 @@ F: hw/usb/hcd-imx21.c
  F: include/hw/arm/fsl-imx21.h
  F: include/hw/*/imx21_*.h
  F: include/hw/input/imx21_kpp.h

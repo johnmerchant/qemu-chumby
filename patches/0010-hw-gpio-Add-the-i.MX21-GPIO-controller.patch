@@ -18,7 +18,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -871,6 +871,7 @@ Chumby Classic (i.MX21)
+@@ -900,6 +900,7 @@ Chumby Classic (i.MX21)
  M: John Merchant <john@johnmerchant.dev>
  L: qemu-arm@nongnu.org
  S: Maintained
@@ -299,10 +299,10 @@ new file mode 100644
 diff --git a/hw/gpio/meson.build b/hw/gpio/meson.build
 --- a/hw/gpio/meson.build
 +++ b/hw/gpio/meson.build
-@@ -19,3 +19,4 @@ system_ss.add(when: 'CONFIG_ASPEED_SOC', if_true: files('aspeed_gpio.c'))
- system_ss.add(when: 'CONFIG_ASPEED_SOC', if_true: files('aspeed_sgpio.c'))
- system_ss.add(when: 'CONFIG_SIFIVE_GPIO', if_true: files('sifive_gpio.c'))
+@@ -21,3 +21,4 @@ system_ss.add(when: 'CONFIG_SIFIVE_GPIO', if_true: files('sifive_gpio.c'))
  system_ss.add(when: 'CONFIG_PCF8574', if_true: files('pcf8574.c'))
+ system_ss.add(when: 'CONFIG_CADENCE_GPIO', if_true: files('cadence_gpio.c'))
+ system_ss.add(when: 'CONFIG_ALLWINNER_GPIO', if_true: files('allwinner-gpio.c'))
 +system_ss.add(when: 'CONFIG_FSL_IMX21', if_true: files('imx21_gpio.c'))
 diff --git a/include/hw/gpio/imx21_gpio.h b/include/hw/gpio/imx21_gpio.h
 new file mode 100644

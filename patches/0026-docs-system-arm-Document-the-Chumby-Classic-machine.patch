@@ -25,7 +25,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -900,6 +900,7 @@ F: qapi/chumby.json
+@@ -929,6 +929,7 @@ F: qapi/chumby.json
  F: stubs/qmp-chumby.c
  F: include/hw/nvram/at25080a.h
  F: include/hw/sensor/kxp74.h
@@ -302,7 +302,7 @@ new file mode 100644
 diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
 --- a/docs/system/target-arm.rst
 +++ b/docs/system/target-arm.rst
-@@ -91,6 +91,7 @@ Board-specific documentation
+@@ -90,6 +90,7 @@ Board-specific documentation
     arm/kzm
     arm/nrf
     arm/nuvoton

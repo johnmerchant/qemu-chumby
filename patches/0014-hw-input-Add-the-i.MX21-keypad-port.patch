@@ -19,7 +19,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -874,11 +874,13 @@ S: Maintained
+@@ -903,11 +903,13 @@ S: Maintained
  F: hw/block/imx21_nfc.c
  F: hw/display/imx21_lcdc.c
  F: hw/gpio/imx21_gpio.c

@@ -26,7 +26,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
          watchdog_perform_action();
      }
  }
-@@ -63,7 +64,24 @@ static void imx2_wdt_reset(DeviceState *dev)
+@@ -62,7 +63,24 @@ static void imx2_wdt_reset(DeviceState *dev)
  
      s->wcr = IMX2_WDT_WCR_WDA | IMX2_WDT_WCR_SRS;
      s->wsr = 0;
@@ -52,7 +52,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
      s->wicr = IMX2_WDT_WICR_WICT_DEF;
      s->wmcr = IMX2_WDT_WMCR_PDE;
  }
-@@ -178,6 +196,8 @@ static void imx2_wdt_write(void *opaque, hwaddr addr,
+@@ -168,6 +186,8 @@ static void imx2_wdt_write(void *opaque, hwaddr addr,
          }
          if (!(value & (IMX2_WDT_WCR_WDA | IMX2_WDT_WCR_SRS)) ||
              (!(value & IMX2_WDT_WCR_WT) && (value & IMX2_WDT_WCR_WDE))) {
@@ -61,8 +61,8 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
              watchdog_perform_action();
          }
          s->wcr |= IMX2_WDT_WCR_SRS;
-@@ -231,6 +251,25 @@ static const MemoryRegionOps imx2_wdt_ops = {
-     },
+@@ -240,6 +260,25 @@ static const VMStateDescription vmstate_imx2_wdt_pretimeout = {
+     }
  };
  
 +static bool imx2_wdt_reset_source_needed(void *opaque)
@@ -86,19 +86,16 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
 +
  static const VMStateDescription vmstate_imx2_wdt = {
      .name = "imx2.wdt",
-     .fields = (const VMStateField[]) {
-@@ -246,6 +285,10 @@ static const VMStateDescription vmstate_imx2_wdt = {
-         VMSTATE_UINT16(wmcr, IMX2WdtState),
-         VMSTATE_UINT16(wicr, IMX2WdtState),
-         VMSTATE_END_OF_LIST()
-+    },
-+    .subsections = (const VMStateDescription * const []) {
+     .version_id = 2,
+@@ -257,6 +296,7 @@ static const VMStateDescription vmstate_imx2_wdt = {
+     },
+     .subsections = (const VMStateDescription * const []) {
+         &vmstate_imx2_wdt_pretimeout,
 +        &vmstate_imx2_wdt_reset_source,
-+        NULL
+         NULL
      }
  };
- 
-@@ -284,6 +327,7 @@ static void imx2_wdt_realize(DeviceState *dev, Error **errp)
+@@ -296,6 +336,7 @@ static void imx2_wdt_realize(DeviceState *dev, Error **errp)
  static const Property imx2_wdt_properties[] = {
      DEFINE_PROP_BOOL("pretimeout-support", IMX2WdtState, pretimeout_support,
                       false),
@@ -118,10 +115,10 @@ diff --git a/include/hw/watchdog/wdt_imx2.h b/include/hw/watchdog/wdt_imx2.h
  
  /* Interrupt Control Register definitions */
  #define IMX2_WDT_WICR_WIE       BIT(15)     /* Interrupt Enable */
-@@ -86,6 +88,10 @@ struct IMX2WdtState {
+@@ -84,6 +86,10 @@ struct IMX2WdtState {
+     uint16_t wmcr;
+ 
      bool wcr_locked;            /* affects WDZST, WDBG, and WDW */
-     bool wcr_wde_locked;        /* affects WDE */
-     bool wcr_wdt_locked;        /* affects WDT (never cleared) */
 +
 +    bool reset_source;          /* WRSR reports the last reset's source */
 +    bool powered_on;

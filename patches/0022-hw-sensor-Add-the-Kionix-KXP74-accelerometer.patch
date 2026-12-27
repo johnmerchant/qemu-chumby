@@ -33,7 +33,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -882,6 +882,7 @@ F: hw/input/imx21_kpp.c
+@@ -911,6 +911,7 @@ F: hw/input/imx21_kpp.c
  F: hw/input/tsc2100.c
  F: hw/intc/imx21_aitc.c
  F: hw/misc/imx21_*.c
@@ -41,7 +41,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  F: hw/rtc/imx21_rtc.c
  F: hw/ssi/imx21_cspi.c
  F: hw/timer/imx21_gpt.c
-@@ -893,6 +894,7 @@ F: include/hw/input/imx21_kpp.h
+@@ -922,6 +923,7 @@ F: include/hw/input/imx21_kpp.h
  F: include/hw/input/tsc2100.h
  F: qapi/chumby.json
  F: stubs/qmp-chumby.c
@@ -52,7 +52,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/hw/sensor/Kconfig b/hw/sensor/Kconfig
 --- a/hw/sensor/Kconfig
 +++ b/hw/sensor/Kconfig
-@@ -43,3 +43,7 @@ config ISL_PMBUS_VR
+@@ -47,3 +47,7 @@ config ISL_PMBUS_VR
  config MAX31785
      bool
      depends on PMBUS
@@ -64,7 +64,7 @@ diff --git a/hw/sensor/kxp74.c b/hw/sensor/kxp74.c
 new file mode 100644
 --- /dev/null
 +++ b/hw/sensor/kxp74.c
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,229 @@
 +/*
 + * Kionix KXP74 three-axis accelerometer, SPI interface
 + *
@@ -96,6 +96,7 @@ new file mode 100644
 +#include "hw/sensor/kxp74.h"
 +#include "migration/vmstate.h"
 +#include "qapi/error.h"
++#include "qapi/qapi-builtin-type-infos.h"
 +#include "qapi/visitor.h"
 +#include "qemu/log.h"
 +#include "qemu/module.h"
@@ -271,7 +272,7 @@ new file mode 100644
 +    dc->desc = "Kionix KXP74 accelerometer";
 +
 +    for (i = 0; i < KXP74_AXES; i++) {
-+        object_class_property_add(klass, axis_name[i], "int",
++        object_class_property_add(klass, axis_name[i], "int", &int_type_info,
 +                                  kxp74_get_accel, kxp74_set_accel,
 +                                  NULL, &axes[i]);
 +        object_class_property_set_description(klass, axis_name[i],
@@ -296,7 +297,7 @@ new file mode 100644
 diff --git a/hw/sensor/meson.build b/hw/sensor/meson.build
 --- a/hw/sensor/meson.build
 +++ b/hw/sensor/meson.build
-@@ -8,3 +8,4 @@ system_ss.add(when: 'CONFIG_MAX34451', if_true: files('max34451.c'))
+@@ -9,3 +9,4 @@ system_ss.add(when: 'CONFIG_MAX34451', if_true: files('max34451.c'))
  system_ss.add(when: 'CONFIG_LSM303DLHC_MAG', if_true: files('lsm303dlhc_mag.c'))
  system_ss.add(when: 'CONFIG_ISL_PMBUS_VR', if_true: files('isl_pmbus_vr.c'))
  system_ss.add(when: 'CONFIG_MAX31785', if_true: files('max31785.c'))
@@ -304,7 +305,7 @@ diff --git a/hw/sensor/meson.build b/hw/sensor/meson.build
 diff --git a/hw/sensor/trace-events b/hw/sensor/trace-events
 --- a/hw/sensor/trace-events
 +++ b/hw/sensor/trace-events
-@@ -4,3 +4,8 @@
+@@ -12,3 +12,8 @@ adc128d818_reset(const char *id, const char *source) "%s %s"
  tmp105_read(uint8_t dev, uint8_t addr) "device: 0x%02x, addr: 0x%02x"
  tmp105_write(uint8_t dev, uint8_t addr) "device: 0x%02x, addr 0x%02x"
  tmp105_write_shutdown(uint8_t dev) "device: 0x%02x"

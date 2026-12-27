@@ -237,7 +237,7 @@ prefix=/usr/local
 if [ -n "$portable" ]; then
     # Every optional feature off, then only what the machine uses back on.
     opts="$opts --prefix=$prefix --without-default-features --disable-plugins
-          --enable-fdt=internal --enable-pixman --enable-png --enable-vnc"
+          --enable-fdt=internal --enable-hmp --enable-pixman --enable-png --enable-vnc"
     case $(uname -s) in
         Linux) opts="$opts --static" ;;
         Darwin)
@@ -254,7 +254,7 @@ if [ -n "$package" ]; then
     [ "$(uname -s)" = Linux ] || { echo "--package: Linux only" >&2; exit 1; }
     prefix=/usr
     opts="$opts --prefix=$prefix --with-suffix=qemu-chumby --without-default-features
-          --disable-plugins --enable-fdt=system --enable-pixman --enable-png --enable-vnc
+          --disable-plugins --enable-fdt=system --enable-hmp --enable-pixman --enable-png --enable-vnc
           --enable-gtk --enable-sdl --enable-pipewire --enable-pa --enable-alsa"
 fi
 opts=$(echo $opts)

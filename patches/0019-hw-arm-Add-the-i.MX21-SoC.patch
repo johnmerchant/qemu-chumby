@@ -35,7 +35,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -871,6 +871,7 @@ Chumby Classic (i.MX21)
+@@ -900,6 +900,7 @@ Chumby Classic (i.MX21)
  M: John Merchant <john@johnmerchant.dev>
  L: qemu-arm@nongnu.org
  S: Maintained
@@ -43,7 +43,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  F: hw/audio/imx21_*.c
  F: hw/block/imx21_nfc.c
  F: hw/display/imx21_lcdc.c
-@@ -883,6 +884,7 @@ F: hw/rtc/imx21_rtc.c
+@@ -912,6 +913,7 @@ F: hw/rtc/imx21_rtc.c
  F: hw/ssi/imx21_cspi.c
  F: hw/timer/imx21_gpt.c
  F: hw/usb/hcd-imx21.c
@@ -54,14 +54,14 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
 --- a/hw/arm/Kconfig
 +++ b/hw/arm/Kconfig
-@@ -489,6 +489,13 @@ config NPCM8XX
+@@ -474,6 +474,13 @@ config NPCM8XX
      select UNIMP
  
  
 +config FSL_IMX21
 +    bool
-+    select IMX
 +    select IMX_I2C
++    select IMX_SERIAL
 +    select SSI
 +    select USB_IMX21
 +    select WDT_IMX2
@@ -341,7 +341,7 @@ new file mode 100644
 diff --git a/hw/arm/meson.build b/hw/arm/meson.build
 --- a/hw/arm/meson.build
 +++ b/hw/arm/meson.build
-@@ -40,6 +40,7 @@ arm_common_ss.add(when: 'CONFIG_STM32L4X5_SOC', if_true: files('stm32l4x5_soc.c'
+@@ -39,6 +39,7 @@ arm_common_ss.add(when: 'CONFIG_STM32L4X5_SOC', if_true: files('stm32l4x5_soc.c'
  arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqmp.c', 'xlnx-zcu102.c'))
  arm_common_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal.c', 'xlnx-versal-virt.c'))
  arm_common_ss.add(when: 'CONFIG_FSL_IMX25', if_true: files('fsl-imx25.c', 'imx25_pdk.c'))

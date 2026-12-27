@@ -20,7 +20,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -874,6 +874,7 @@ S: Maintained
+@@ -903,6 +903,7 @@ S: Maintained
  F: hw/gpio/imx21_gpio.c
  F: hw/intc/imx21_aitc.c
  F: hw/misc/imx21_*.c
@@ -333,7 +333,7 @@ new file mode 100644
 diff --git a/hw/ssi/meson.build b/hw/ssi/meson.build
 --- a/hw/ssi/meson.build
 +++ b/hw/ssi/meson.build
-@@ -13,3 +13,4 @@ system_ss.add(when: 'CONFIG_IMX', if_true: files('imx_spi.c'))
+@@ -13,3 +13,4 @@ system_ss.add(when: 'CONFIG_IMX_SPI', if_true: files('imx_spi.c'))
  system_ss.add(when: 'CONFIG_IBEX', if_true: files('ibex_spi_host.c'))
  system_ss.add(when: 'CONFIG_BCM2835_SPI', if_true: files('bcm2835_spi.c'))
  system_ss.add(when: 'CONFIG_PNV_SPI', if_true: files('pnv_spi.c'))

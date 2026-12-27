@@ -20,7 +20,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -879,6 +879,7 @@ F: hw/gpio/imx21_gpio.c
+@@ -908,6 +908,7 @@ F: hw/gpio/imx21_gpio.c
  F: hw/input/imx21_kpp.c
  F: hw/intc/imx21_aitc.c
  F: hw/misc/imx21_*.c

@@ -52,7 +52,7 @@ diff --git a/hw/char/imx_serial.c b/hw/char/imx_serial.c
 @@ -387,8 +387,24 @@ static void imx_serial_write(void *opaque, hwaddr offset,
  static int imx_can_receive(void *opaque)
  {
-     IMXSerialState *s = (IMXSerialState *)opaque;
+     IMXSerialState *s = opaque;
 +    int room;
  
 -    return s->ucr2 & UCR2_RXEN ? fifo32_num_free(&s->rx_fifo) : 0;

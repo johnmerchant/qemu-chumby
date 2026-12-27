@@ -64,7 +64,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -871,6 +871,7 @@ Chumby Classic (i.MX21)
+@@ -900,6 +900,7 @@ Chumby Classic (i.MX21)
  M: John Merchant <john@johnmerchant.dev>
  L: qemu-arm@nongnu.org
  S: Maintained
@@ -75,7 +75,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
 --- a/hw/arm/Kconfig
 +++ b/hw/arm/Kconfig
-@@ -496,6 +496,16 @@ config FSL_IMX21
+@@ -481,6 +481,16 @@ config FSL_IMX21
      select SSI
      select USB_IMX21
      select WDT_IMX2
@@ -96,7 +96,7 @@ diff --git a/hw/arm/chumby_classic.c b/hw/arm/chumby_classic.c
 new file mode 100644
 --- /dev/null
 +++ b/hw/arm/chumby_classic.c
-@@ -0,0 +1,597 @@
+@@ -0,0 +1,596 @@
 +/*
 + * Chumby Classic
 + *
@@ -139,10 +139,10 @@ new file mode 100644
 +
 +#include "qemu/osdep.h"
 +#include "qapi/error.h"
++#include "qapi/qapi-builtin-type-infos.h"
 +#include "qapi/visitor.h"
 +#include "hw/arm/fsl-imx21.h"
 +#include "hw/arm/boot.h"
-+#include "hw/arm/machines-qom.h"
 +#include "hw/char/chumby_cp.h"
 +#include "hw/core/boards.h"
 +#include "hw/core/irq.h"
@@ -644,7 +644,7 @@ new file mode 100644
 +            "accel-x", "accel-y", "accel-z"
 +        };
 +
-+        object_class_property_add(oc, names[i], "int",
++        object_class_property_add(oc, names[i], "int", &int_type_info,
 +                                  chumby_classic_get_accel,
 +                                  chumby_classic_set_accel, NULL,
 +                                  (void *)(uintptr_t)i);
@@ -685,7 +685,6 @@ new file mode 100644
 +    .instance_init = chumby_classic_instance_init,
 +    .instance_finalize = chumby_classic_instance_finalize,
 +    .class_init = chumby_classic_class_init,
-+    .interfaces = arm_machine_interfaces,
 +};
 +
 +static void chumby_classic_register_types(void)
@@ -697,7 +696,7 @@ new file mode 100644
 diff --git a/hw/arm/meson.build b/hw/arm/meson.build
 --- a/hw/arm/meson.build
 +++ b/hw/arm/meson.build
-@@ -41,6 +41,7 @@ arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqmp.c'
+@@ -40,6 +40,7 @@ arm_common_ss.add(when: 'CONFIG_XLNX_ZYNQMP_ARM', if_true: files('xlnx-zynqmp.c'
  arm_common_ss.add(when: 'CONFIG_XLNX_VERSAL', if_true: files('xlnx-versal.c', 'xlnx-versal-virt.c'))
  arm_common_ss.add(when: 'CONFIG_FSL_IMX25', if_true: files('fsl-imx25.c', 'imx25_pdk.c'))
  arm_common_ss.add(when: 'CONFIG_FSL_IMX21', if_true: files('fsl-imx21.c'))

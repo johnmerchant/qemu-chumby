@@ -17,7 +17,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -871,6 +871,7 @@ Chumby Classic (i.MX21)
+@@ -900,6 +900,7 @@ Chumby Classic (i.MX21)
  M: John Merchant <john@johnmerchant.dev>
  L: qemu-arm@nongnu.org
  S: Maintained
@@ -345,7 +345,7 @@ new file mode 100644
 diff --git a/hw/display/meson.build b/hw/display/meson.build
 --- a/hw/display/meson.build
 +++ b/hw/display/meson.build
-@@ -143,3 +143,4 @@ endif
+@@ -146,3 +146,4 @@ endif
  system_ss.add(when: 'CONFIG_OMAP', if_true: files('omap_lcdc.c'))
  
  modules += { 'hw-display': hw_display_modules }
