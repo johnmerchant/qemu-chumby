@@ -48,7 +48,7 @@ modules:
         --target-list=arm-softmmu --without-default-features
         --disable-docs --disable-werror --disable-plugins
         --enable-tools --enable-fdt=internal --enable-pixman --enable-png
-        --enable-vnc --enable-pa --enable-pipewire --enable-alsa
+        --enable-hmp --enable-vnc --enable-pa --enable-pipewire --enable-alsa
       - ninja -C obj qemu-system-arm qemu-img
       - install -Dm755 -t /app/bin obj/qemu-system-arm obj/qemu-img
       - mkdir -p /app/share/qemu/keymaps
