@@ -15,7 +15,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -872,6 +872,7 @@ M: John Merchant <john@johnmerchant.dev>
+@@ -901,6 +901,7 @@ M: John Merchant <john@johnmerchant.dev>
  L: qemu-arm@nongnu.org
  S: Maintained
  F: hw/intc/imx21_aitc.c
@@ -382,10 +382,10 @@ new file mode 100644
 diff --git a/hw/timer/meson.build b/hw/timer/meson.build
 --- a/hw/timer/meson.build
 +++ b/hw/timer/meson.build
-@@ -34,3 +34,4 @@ specific_ss.add(when: 'CONFIG_IBEX', if_true: files('ibex_timer.c'))
- system_ss.add(when: 'CONFIG_SIFIVE_PWM', if_true: files('sifive_pwm.c'))
- 
+@@ -36,3 +36,4 @@ system_ss.add(when: 'CONFIG_SIFIVE_PWM', if_true: files('sifive_pwm.c'))
  system_ss.add(when: 'CONFIG_AVR_TIMER16', if_true: files('avr_timer16.c'))
+ 
+ system_ss.add(when: 'CONFIG_HEX_QTIMER', if_true: files('qct-qtimer.c'))
 +system_ss.add(when: 'CONFIG_FSL_IMX21', if_true: files('imx21_gpt.c'))
 diff --git a/include/hw/timer/imx21_gpt.h b/include/hw/timer/imx21_gpt.h
 new file mode 100644

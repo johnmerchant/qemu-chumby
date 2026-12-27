@@ -24,7 +24,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -874,6 +874,7 @@ S: Maintained
+@@ -903,6 +903,7 @@ S: Maintained
  F: hw/arm/fsl-imx21.c
  F: hw/audio/imx21_*.c
  F: hw/block/imx21_nfc.c
@@ -32,7 +32,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  F: hw/display/imx21_lcdc.c
  F: hw/dma/imx21_dma.c
  F: hw/gpio/imx21_gpio.c
-@@ -887,6 +888,7 @@ F: hw/timer/imx21_gpt.c
+@@ -916,6 +917,7 @@ F: hw/timer/imx21_gpt.c
  F: hw/usb/hcd-imx21.c
  F: include/hw/arm/fsl-imx21.h
  F: include/hw/*/imx21_*.h
@@ -321,7 +321,7 @@ new file mode 100644
 diff --git a/hw/char/meson.build b/hw/char/meson.build
 --- a/hw/char/meson.build
 +++ b/hw/char/meson.build
-@@ -41,3 +41,4 @@ system_ss.add(when: 'CONFIG_GOLDFISH_TTY', if_true: files('goldfish_tty.c'))
+@@ -42,3 +42,4 @@ system_ss.add(when: 'CONFIG_DW8250', if_true: files('dw8250.c'))
  
  specific_ss.add(when: 'CONFIG_TERMINAL3270', if_true: files('terminal3270.c'))
  specific_ss.add(when: 'CONFIG_PSERIES', if_true: files('spapr_vty.c'))

@@ -67,7 +67,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -882,6 +882,7 @@ F: hw/misc/imx21_*.c
+@@ -911,6 +911,7 @@ F: hw/misc/imx21_*.c
  F: hw/rtc/imx21_rtc.c
  F: hw/ssi/imx21_cspi.c
  F: hw/timer/imx21_gpt.c
@@ -1093,10 +1093,10 @@ diff --git a/hw/usb/meson.build b/hw/usb/meson.build
 diff --git a/hw/usb/trace-events b/hw/usb/trace-events
 --- a/hw/usb/trace-events
 +++ b/hw/usb/trace-events
-@@ -379,3 +379,12 @@ canokey_handle_data_out(uint8_t ep_out, uint32_t out_len) "ep %d len %d"
- canokey_handle_data_in(uint8_t ep_in, uint32_t in_len) "ep %d len %d"
- canokey_realize(void)
- canokey_unrealize(void)
+@@ -395,3 +395,12 @@ aspeed_udc_handle_data(int ep_nr, const char *dir, uint32_t iov, int ep_idx) "ep
+ aspeed_udc_ep_data_in(unsigned ep, uint32_t rptr, uint32_t wptr, uint32_t iov) "ep %u, rptr %u, wptr %u, iov %u"
+ aspeed_udc_ep_data_out(unsigned ep, uint32_t wptr, uint32_t avail, uint32_t iov) "ep %u, wptr %u, avail %u, iov %u"
+ aspeed_udc_ep_ack(unsigned ep) "ep %u"
 +
 +# hcd-imx21.c
 +imx21_usb_read(uint64_t offset, uint32_t val) "offset 0x%03" PRIx64 " -> 0x%08x"

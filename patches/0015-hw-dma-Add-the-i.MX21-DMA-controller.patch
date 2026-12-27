@@ -22,7 +22,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -873,6 +873,7 @@ L: qemu-arm@nongnu.org
+@@ -902,6 +902,7 @@ L: qemu-arm@nongnu.org
  S: Maintained
  F: hw/block/imx21_nfc.c
  F: hw/display/imx21_lcdc.c
@@ -649,18 +649,18 @@ new file mode 100644
 diff --git a/hw/dma/meson.build b/hw/dma/meson.build
 --- a/hw/dma/meson.build
 +++ b/hw/dma/meson.build
-@@ -12,3 +12,4 @@ system_ss.add(when: 'CONFIG_OMAP', if_true: files('omap_dma.c', 'soc_dma.c'))
- system_ss.add(when: 'CONFIG_RASPI', if_true: files('bcm2835_dma.c'))
+@@ -13,3 +13,4 @@ system_ss.add(when: 'CONFIG_RASPI', if_true: files('bcm2835_dma.c'))
  system_ss.add(when: 'CONFIG_SIFIVE_PDMA', if_true: files('sifive_pdma.c'))
  system_ss.add(when: 'CONFIG_XLNX_CSU_DMA', if_true: files('xlnx_csu_dma.c'))
+ system_ss.add(when: 'CONFIG_K230_GSDMA', if_true: files('k230_gsdma.c'))
 +system_ss.add(when: 'CONFIG_FSL_IMX21', if_true: files('imx21_dma.c'))
 diff --git a/hw/dma/trace-events b/hw/dma/trace-events
 --- a/hw/dma/trace-events
 +++ b/hw/dma/trace-events
-@@ -47,3 +47,9 @@ pl330_iomem_read(uint32_t addr, uint32_t data) "addr: 0x%08"PRIx32" data: 0x%08"
- 
- # xilinx_axidma.c
- xilinx_axidma_loading_desc_fail(uint32_t res) "error:%u"
+@@ -53,3 +53,9 @@ k230_gsdma_read(uint64_t addr, unsigned int size, uint64_t data) "K230 GSDMA rea
+ k230_gsdma_write(uint64_t addr, unsigned int size, uint64_t data) "K230 GSDMA write: [0x%"PRIx64"] size %u <- 0x%"PRIx64
+ k230_gsdma_read_sdma_llt(uint64_t addr, uint32_t cfg, uint32_t src_addr, uint32_t line_size, uint32_t line_cfg, uint32_t dst_addr, uint32_t next_llt_addr) "K230 GSDMA read SDMA LLT: addr=0x%"PRIx64" cfg=0x%"PRIx32" src=0x%"PRIx32" line_size=0x%"PRIx32" line_cfg=0x%"PRIx32" dst=0x%"PRIx32" next=0x%"PRIx32
+ k230_gsdma_read_sdma_llt_failed(uint64_t addr) "K230 GSDMA read SDMA LLT failed: addr=0x%"PRIx64
 +
 +# imx21_dma.c
 +imx21_dma_read(uint64_t offset, uint64_t value) "offset 0x%03" PRIx64 " value 0x%08" PRIx64

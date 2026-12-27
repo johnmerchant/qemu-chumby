@@ -13,7 +13,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/qapi/ui.json b/qapi/ui.json
 --- a/qapi/ui.json
 +++ b/qapi/ui.json
-@@ -1448,6 +1448,11 @@
+@@ -1394,6 +1394,11 @@
  # @zoom-interpolation: Apply interpolation to smooth output when
  #     zoom-to-fit is enabled.  Defaults to "off".  (Since 9.0)
  #
@@ -25,7 +25,7 @@ diff --git a/qapi/ui.json b/qapi/ui.json
  # Since: 7.0
  ##
  { 'struct': 'DisplayCocoa',
-@@ -1456,7 +1461,8 @@
+@@ -1402,7 +1407,8 @@
        '*full-grab': 'bool',
        '*swap-opt-cmd': 'bool',
        '*zoom-to-fit': 'bool',
@@ -78,7 +78,7 @@ diff --git a/ui/cocoa.m b/ui/cocoa.m
      } else {
          [[self window] setContentSize:[self fixAspectRatio:[self frame].size]];
      }
-@@ -2005,6 +2016,10 @@ static void cocoa_display_init(DisplayState *ds, DisplayOptions *opts)
+@@ -2008,6 +2019,10 @@ static void cocoa_display_init(DisplayState *ds, DisplayOptions *opts)
          zoom_interpolation = kCGInterpolationLow;
      }
  

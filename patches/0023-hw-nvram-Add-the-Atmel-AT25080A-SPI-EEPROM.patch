@@ -27,7 +27,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -882,6 +882,7 @@ F: hw/input/imx21_kpp.c
+@@ -911,6 +911,7 @@ F: hw/input/imx21_kpp.c
  F: hw/input/tsc2100.c
  F: hw/intc/imx21_aitc.c
  F: hw/misc/imx21_*.c
@@ -35,7 +35,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  F: hw/sensor/kxp74.c
  F: hw/rtc/imx21_rtc.c
  F: hw/ssi/imx21_cspi.c
-@@ -894,6 +895,7 @@ F: include/hw/input/imx21_kpp.h
+@@ -923,6 +924,7 @@ F: include/hw/input/imx21_kpp.h
  F: include/hw/input/tsc2100.h
  F: qapi/chumby.json
  F: stubs/qmp-chumby.c

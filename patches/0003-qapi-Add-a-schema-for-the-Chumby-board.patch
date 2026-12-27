@@ -26,7 +26,7 @@ Claude-Session: https://claude.ai/code/session_01B1fN5Fc77Z6fVVe4rWJxPT
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -867,6 +867,13 @@ F: include/hw/misc/imx25_ccm.h
+@@ -896,6 +896,13 @@ F: include/hw/misc/imx25_ccm.h
  F: include/hw/watchdog/wdt_imx2.h
  F: docs/system/arm/imx25-pdk.rst
  
@@ -43,7 +43,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/monitor/monitor.c b/monitor/monitor.c
 --- a/monitor/monitor.c
 +++ b/monitor/monitor.c
-@@ -336,6 +336,8 @@ static MonitorQAPIEventConf monitor_qapi_event_conf[QAPI_EVENT__MAX] = {
+@@ -284,6 +284,8 @@ static MonitorQAPIEventConf monitor_qapi_event_conf[QAPI_EVENT__MAX] = {
      [QAPI_EVENT_VSERPORT_CHANGE]   = { 1000 * SCALE_MS },
      [QAPI_EVENT_MEMORY_DEVICE_SIZE_CHANGE] = { 1000 * SCALE_MS },
      [QAPI_EVENT_HV_BALLOON_STATUS_REPORT] = { 1000 * SCALE_MS },
@@ -242,7 +242,7 @@ diff --git a/qapi/qapi-schema.json b/qapi/qapi-schema.json
 diff --git a/stubs/meson.build b/stubs/meson.build
 --- a/stubs/meson.build
 +++ b/stubs/meson.build
-@@ -78,6 +78,7 @@ if have_system
+@@ -80,6 +80,7 @@ if have_system
    stub_ss.add(files('win32-kbd-hook.c'))
    stub_ss.add(files('xen-hw-stub.c'))
    stub_ss.add(files('qmp-arm-gic.c'))

@@ -496,7 +496,7 @@ diff --git a/hw/usb/hcd-imx21.c b/hw/usb/hcd-imx21.c
 diff --git a/hw/usb/trace-events b/hw/usb/trace-events
 --- a/hw/usb/trace-events
 +++ b/hw/usb/trace-events
-@@ -388,3 +388,4 @@ imx21_usb_etd_done(int etd, int cc, uint32_t actual) "ETD %d cc 0x%x actual %u"
+@@ -404,3 +404,4 @@ imx21_usb_etd_done(int etd, int cc, uint32_t actual) "ETD %d cc 0x%x actual %u"
  imx21_usb_port_write(int port, uint32_t val, uint32_t old, uint32_t new) "port %d write 0x%08x: 0x%08x -> 0x%08x"
  imx21_usb_port_attach(int port) "port %d"
  imx21_usb_port_detach(int port) "port %d"

@@ -34,7 +34,7 @@ diff --git a/include/ui/input.h b/include/ui/input.h
 diff --git a/ui/input.c b/ui/input.c
 --- a/ui/input.c
 +++ b/ui/input.c
-@@ -111,12 +111,13 @@ void qemu_input_handler_bind(QemuInputHandlerState *s,
+@@ -112,12 +112,13 @@ void qemu_input_handler_bind(QemuInputHandlerState *s,
  }
  
  static QemuInputHandlerState*
@@ -50,7 +50,7 @@ diff --git a/ui/input.c b/ui/input.c
              continue;
          }
          if (mask & s->handler->mask) {
-@@ -125,7 +126,7 @@ qemu_input_find_handler(uint32_t mask, const QemuConsole *con)
+@@ -126,7 +127,7 @@ qemu_input_find_handler(uint32_t mask, const QemuConsole *con)
      }
  
      QTAILQ_FOREACH(s, &handlers, node) {
@@ -59,7 +59,7 @@ diff --git a/ui/input.c b/ui/input.c
              continue;
          }
          if (mask & s->handler->mask) {
-@@ -135,6 +136,12 @@ qemu_input_find_handler(uint32_t mask, const QemuConsole *con)
+@@ -136,6 +137,12 @@ qemu_input_find_handler(uint32_t mask, const QemuConsole *con)
      return NULL;
  }
  
@@ -72,7 +72,7 @@ diff --git a/ui/input.c b/ui/input.c
  void qemu_input_handler_set_leds_mask(QemuInputHandlerState *s, uint32_t leds_mask)
  {
      assert(s->handler->mask & INPUT_EVENT_MASK_KEY);
-@@ -356,6 +363,20 @@ void qemu_input_event_send_impl(QemuConsole *src, QemuInputEvent *evt)
+@@ -357,6 +364,20 @@ void qemu_input_event_send_impl(QemuConsole *src, QemuInputEvent *evt)
      s->events++;
  }
  

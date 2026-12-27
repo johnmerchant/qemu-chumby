@@ -32,7 +32,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
  {
 -    IMX2WdtState *s = IMX2_WDT(opaque);
 -
--    trace_imx2_wdt_expired();
+-    trace_imx2_wdt_expired(DEVICE(s)->canonical_path);
 -
      s->wrsr = IMX2_WDT_WRSR_TOUT;
  
@@ -45,7 +45,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
 +{
 +    IMX2WdtState *s = IMX2_WDT(opaque);
 +
-+    trace_imx2_wdt_expired();
++    trace_imx2_wdt_expired(DEVICE(s)->canonical_path);
 +
 +    /*
 +     * Without -icount the virtual clock keeps running while the host
@@ -66,7 +66,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
 +{
 +    IMX2WdtState *s = IMX2_WDT(opaque);
 +
-+    trace_imx2_wdt_expired();
++    trace_imx2_wdt_expired(DEVICE(s)->canonical_path);
 +    imx2_wdt_timeout(s);
 +}
 +
@@ -81,7 +81,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
  
      if (s->pretimeout_support) {
          ptimer_transaction_begin(s->itimer);
-@@ -144,6 +170,7 @@ static void imx_wdt2_update_itimer(IMX2WdtState *s, bool start)
+@@ -143,6 +169,7 @@ static void imx_wdt2_update_itimer(IMX2WdtState *s, bool start)
  
  static void imx_wdt2_update_timer(IMX2WdtState *s, bool start)
  {
@@ -89,7 +89,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
      ptimer_transaction_begin(s->timer);
      if (start) {
          ptimer_stop(s->timer);
-@@ -270,6 +297,24 @@ static const VMStateDescription vmstate_imx2_wdt_reset_source = {
+@@ -279,6 +306,24 @@ static const VMStateDescription vmstate_imx2_wdt_reset_source = {
      }
  };
  
@@ -113,16 +113,16 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
 +
  static const VMStateDescription vmstate_imx2_wdt = {
      .name = "imx2.wdt",
-     .fields = (const VMStateField[]) {
-@@ -288,6 +333,7 @@ static const VMStateDescription vmstate_imx2_wdt = {
-     },
+     .version_id = 2,
+@@ -297,6 +342,7 @@ static const VMStateDescription vmstate_imx2_wdt = {
      .subsections = (const VMStateDescription * const []) {
+         &vmstate_imx2_wdt_pretimeout,
          &vmstate_imx2_wdt_reset_source,
 +        &vmstate_imx2_wdt_stall_grace,
          NULL
      }
  };
-@@ -304,6 +350,8 @@ static void imx2_wdt_realize(DeviceState *dev, Error **errp)
+@@ -313,6 +359,8 @@ static void imx2_wdt_realize(DeviceState *dev, Error **errp)
      sysbus_init_mmio(sbd, &s->mmio);
      sysbus_init_irq(sbd, &s->irq);
  
@@ -131,7 +131,7 @@ diff --git a/hw/watchdog/wdt_imx2.c b/hw/watchdog/wdt_imx2.c
      s->timer = ptimer_init(imx2_wdt_expired, s,
                             PTIMER_POLICY_NO_IMMEDIATE_TRIGGER |
                             PTIMER_POLICY_NO_IMMEDIATE_RELOAD |
-@@ -328,6 +376,7 @@ static const Property imx2_wdt_properties[] = {
+@@ -337,6 +385,7 @@ static const Property imx2_wdt_properties[] = {
      DEFINE_PROP_BOOL("pretimeout-support", IMX2WdtState, pretimeout_support,
                       false),
      DEFINE_PROP_BOOL("reset-source", IMX2WdtState, reset_source, false),
@@ -150,7 +150,7 @@ diff --git a/include/hw/watchdog/wdt_imx2.h b/include/hw/watchdog/wdt_imx2.h
  #include "qom/object.h"
  
  #define TYPE_IMX2_WDT "imx2.wdt"
-@@ -92,6 +93,9 @@ struct IMX2WdtState {
+@@ -90,6 +91,9 @@ struct IMX2WdtState {
      bool reset_source;          /* WRSR reports the last reset's source */
      bool powered_on;
      uint16_t wrsr_next;         /* source of the reset being performed */
