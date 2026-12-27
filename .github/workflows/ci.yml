@@ -17,6 +17,8 @@
 #   https://github.com/johnmerchant/qemu-chumby/releases/download/prebuilt/qemu-chumby-COMMIT-PLATFORM.tar.xz
 #   ... and the same with .sha256 (its SHA-256, as sha256sum prints it)
 #
+# Each is attested: gh attestation verify FILE --repo johnmerchant/qemu-chumby
+#
 # COMMIT is the full commit ID; PLATFORM is linux-x86_64, linux-aarch64 or
 # macos-arm64. Each tarball holds qemu-system-arm, qemu-bundle/ beside it
 # (the keymaps VNC loads), RUNTIME (what it needs to run, which is nothing,
@@ -485,6 +487,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # To attest what it publishes.
+      id-token: write
+      attestations: write
     # One at a time: each creates the release if it's missing and prunes it.
     concurrency:
       group: publish
@@ -507,11 +512,23 @@ jobs:
         with:
           path: ${{ runner.temp }}/dl
           merge-multiple: true
-      - name: Upload
+      # Signed by this run (Sigstore), before anyone can download them: gh
+      # attestation verify says which workflow, on which commit, made one.
+      - name: What it publishes
         run: |
           cd "$RUNNER_TEMP/dl"
           ls -l
           sha256sum -c ./*.sha256
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            ${{ runner.temp }}/dl/*.tar.xz
+            ${{ runner.temp }}/dl/*.flatpak
+            ${{ runner.temp }}/dl/*.deb
+            ${{ runner.temp }}/dl/*.rpm
+      - name: Upload
+        run: |
+          cd "$RUNNER_TEMP/dl"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --prerelease --latest=false --target main \
               --title 'Prebuilt qemu-system-arm' \
