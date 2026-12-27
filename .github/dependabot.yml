@@ -1,0 +1,14 @@
+# Dependabot keeps the workflow's actions current: once a week, every
+# update in one pull request. They are pinned by commit, with the version
+# in a trailing comment; it updates both. (QEMU itself is qemu-sync's.)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
